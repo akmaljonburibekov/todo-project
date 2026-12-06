@@ -415,3 +415,44 @@ html .clear-completed:active {
     bottom: 10px;
   }
 }
+
+
+@media (max-width: 600px) {
+  body {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .todoapp {
+    margin: 90px 10px 40px;
+  }
+
+  .todoapp h1 {
+    top: -100px;
+    font-size: 60px;
+  }
+
+  .todo-list li {
+    font-size: 18px;
+  }
+
+  .todo-list li label {
+    padding: 15px 75px 15px 50px;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .footer {
+    height: auto;
+    min-height: 50px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .filters {
+    order: 3;
+    width: 100%;
+  }
+}
