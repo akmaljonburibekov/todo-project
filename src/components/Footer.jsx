@@ -9,9 +9,7 @@ function Footer() {
 
       <TasksFilter />
 
-      <button className="clear-completed">
-        Clear completed
-      </button>
+      <button className="clear-completed">Clear completed</button>
     </footer>
   );
 }
