@@ -1,8 +1,28 @@
+import { useState } from "react";
 import { formatDistanceToNow } from "date-fns";
 
-function Task({ title, completed, created, onToggle, onDelete }) {
+function Task({ title, completed, created, onToggle, onDelete, onEdit }) {
+  const [editing, setEditing] = useState(false);
+  const [editText, setEditText] = useState(title);
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+
+    if (editText.trim()) {
+      onEdit(editText.trim());
+      setEditing(false);
+    }
+  };
+
+  const handleCancel = () => {
+    setEditText(title);
+    setEditing(false);
+  };
+
   return (
-    <li className={completed ? "completed" : ""}>
+    <li
+      className={`${completed ? "completed" : ""} ${editing ? "editing" : ""}`}
+    >
       <div className="view">
         <input
           className="toggle"
@@ -13,19 +33,39 @@ function Task({ title, completed, created, onToggle, onDelete }) {
 
         <label>
           <span className="description">{title}</span>
-
           <span className="created">
             {formatDistanceToNow(created, { addSuffix: true })}
           </span>
         </label>
 
-        <button className="icon icon-edit"></button>
+        <button
+          className="icon icon-edit"
+          onClick={() => setEditing(true)}
+          aria-label="Edit task"
+        ></button>
+
         <button
           className="icon icon-destroy"
           onClick={onDelete}
           aria-label="Delete task"
         ></button>
       </div>
+
+      {editing && (
+        <form onSubmit={handleSubmit}>
+          <input
+            className="edit"
+            autoFocus
+            value={editText}
+            onChange={(event) => setEditText(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === "Escape") {
+                handleCancel();
+              }
+            }}
+          />
+        </form>
+      )}
     </li>
   );
 }

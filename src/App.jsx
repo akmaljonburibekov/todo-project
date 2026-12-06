@@ -59,6 +59,14 @@ function App() {
     setTasks(tasks.filter((task) => task.id !== id));
   };
 
+  const editTask = (id, newTitle) => {
+    setTasks(
+      tasks.map((task) =>
+        task.id === id ? { ...task, title: newTitle } : task,
+      ),
+    );
+  };
+
   const clearCompleted = () => {
     setTasks(tasks.filter((task) => !task.completed));
   };
@@ -72,6 +80,7 @@ function App() {
           tasks={filteredTasks}
           onToggle={toggleTask}
           onDelete={deleteTask}
+          onEdit={editTask}
         />
       </section>
 

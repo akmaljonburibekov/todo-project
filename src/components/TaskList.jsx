@@ -1,6 +1,6 @@
 import Task from "./Task";
 
-function TaskList({ tasks, onToggle, onDelete }) {
+function TaskList({ tasks, onToggle, onDelete, onEdit }) {
   return (
     <ul className="todo-list">
       {tasks.map((task) => (
@@ -11,6 +11,7 @@ function TaskList({ tasks, onToggle, onDelete }) {
           created={task.created}
           onToggle={() => onToggle(task.id)}
           onDelete={() => onDelete(task.id)}
+          onEdit={(newTitle) => onEdit(task.id, newTitle)}
         />
       ))}
     </ul>
