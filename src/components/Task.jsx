@@ -1,4 +1,6 @@
-function Task({ title, completed, onToggle, onDelete }) {
+import { formatDistanceToNow } from "date-fns";
+
+function Task({ title, completed, created, onToggle, onDelete }) {
   return (
     <li className={completed ? "completed" : ""}>
       <div className="view">
@@ -11,6 +13,10 @@ function Task({ title, completed, onToggle, onDelete }) {
 
         <label>
           <span className="description">{title}</span>
+
+          <span className="created">
+            {formatDistanceToNow(created, { addSuffix: true })}
+          </span>
         </label>
 
         <button className="icon icon-edit"></button>

@@ -8,6 +8,7 @@ function TaskList({ tasks, onToggle, onDelete }) {
           key={task.id}
           title={task.title}
           completed={task.completed}
+          created={task.created}
           onToggle={() => onToggle(task.id)}
           onDelete={() => onDelete(task.id)}
         />
