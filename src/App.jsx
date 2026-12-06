@@ -1,9 +1,10 @@
+import { useState } from "react";
 import NewTaskForm from "./components/NewTaskForm";
 import TaskList from "./components/TaskList";
 import Footer from "./components/Footer";
 
 function App() {
-  const tasks = [
+  const [tasks, setTasks] = useState([
     {
       id: 1,
       title: "Learn React",
@@ -22,17 +23,64 @@ function App() {
       completed: false,
       created: new Date(),
     },
-  ];
+  ]);
+
+  const [filter, setFilter] = useState("all");
+
+  const addTask = (title) => {
+    const newTask = {
+      id: Date.now(),
+      title,
+      completed: false,
+      created: new Date(),
+    };
+
+    setTasks([...tasks, newTask]);
+  };
+
+  const toggleTask = (id) => {
+    setTasks(
+      tasks.map((task) =>
+        task.id === id ? { ...task, completed: !task.completed } : task,
+      ),
+    );
+  };
+
+  const filteredTasks = tasks.filter((task) => {
+    if (filter === "active") return !task.completed;
+    if (filter === "completed") return task.completed;
+
+    return true;
+  });
+
+  const activeTasks = tasks.filter((task) => !task.completed).length;
+
+  const deleteTask = (id) => {
+    setTasks(tasks.filter((task) => task.id !== id));
+  };
+
+  const clearCompleted = () => {
+    setTasks(tasks.filter((task) => !task.completed));
+  };
 
   return (
     <section className="todoapp">
-      <NewTaskForm />
+      <NewTaskForm onAddTask={addTask} />
 
       <section className="main">
-        <TaskList tasks={tasks} />
+        <TaskList
+          tasks={filteredTasks}
+          onToggle={toggleTask}
+          onDelete={deleteTask}
+        />
       </section>
 
-      <Footer />
+      <Footer
+        activeTasks={activeTasks}
+        filter={filter}
+        onFilterChange={setFilter}
+        onClearCompleted={clearCompleted}
+      />
     </section>
   );
 }

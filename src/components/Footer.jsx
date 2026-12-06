@@ -1,15 +1,17 @@
 import TasksFilter from "./TasksFilter";
 
-function Footer() {
+function Footer({ activeTasks, filter, onFilterChange, onClearCompleted }) {
   return (
     <footer className="footer">
       <span className="todo-count">
-        <strong>3</strong> items left
+        <strong>{activeTasks}</strong> items left
       </span>
 
-      <TasksFilter />
+      <TasksFilter filter={filter} onFilterChange={onFilterChange} />
 
-      <button className="clear-completed">Clear completed</button>
+      <button className="clear-completed" onClick={onClearCompleted}>
+        Clear completed
+      </button>
     </footer>
   );
 }

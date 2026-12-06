@@ -1,4 +1,4 @@
-function Task({ title, completed }) {
+function Task({ title, completed, onToggle, onDelete }) {
   return (
     <li className={completed ? "completed" : ""}>
       <div className="view">
@@ -6,7 +6,7 @@ function Task({ title, completed }) {
           className="toggle"
           type="checkbox"
           checked={completed}
-          readOnly
+          onChange={onToggle}
         />
 
         <label>
@@ -14,7 +14,11 @@ function Task({ title, completed }) {
         </label>
 
         <button className="icon icon-edit"></button>
-        <button className="icon icon-destroy"></button>
+        <button
+          className="icon icon-destroy"
+          onClick={onDelete}
+          aria-label="Delete task"
+        ></button>
       </div>
     </li>
   );
