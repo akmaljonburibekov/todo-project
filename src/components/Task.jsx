@@ -34,7 +34,9 @@ function Task({ title, completed, created, onToggle, onDelete, onEdit }) {
         <label>
           <span className="description">{title}</span>
           <span className="created">
-            {formatDistanceToNow(created, { addSuffix: true })}
+            {created && !isNaN(new Date(created).getTime())
+              ? formatDistanceToNow(new Date(created), { addSuffix: true })
+              : ""}
           </span>
         </label>
 

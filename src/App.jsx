@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import NewTaskForm from "./components/NewTaskForm";
 import TaskList from "./components/TaskList";
 import Footer from "./components/Footer";
@@ -27,6 +27,26 @@ function App() {
   ]);
 
   const [filter, setFilter] = useState("all");
+
+  useEffect(() => {
+    if (localStorage.getItem("tasks")) {
+      return;
+    }
+
+    fetch("https://jsonplaceholder.typicode.com/todos")
+      .then((response) => response.json())
+      .then((data) => {
+        setTasks(
+          data.map((task) => ({
+            ...task,
+            created: null,
+          })),
+        );
+      })
+      .catch((error) => {
+        console.error("Error fetching tasks:", error);
+      });
+  }, [setTasks]);
 
   const addTask = (title) => {
     const newTask = {
