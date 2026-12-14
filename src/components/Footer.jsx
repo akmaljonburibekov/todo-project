@@ -1,6 +1,11 @@
 import TasksFilter from "./TasksFilter";
 
-function Footer({ activeTasks, filter, onFilterChange, onClearCompleted }) {
+function Footer({
+  activeTasks = 0,
+  filter = "all",
+  onFilterChange,
+  onClearCompleted,
+}) {
   return (
     <footer className="footer">
       <span className="todo-count">

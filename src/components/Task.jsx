@@ -1,7 +1,14 @@
 import { useState } from "react";
 import { formatDistanceToNow } from "date-fns";
 
-function Task({ title, completed, created, onToggle, onDelete, onEdit }) {
+function Task({
+  title = "",
+  completed = false,
+  created = null,
+  onToggle,
+  onDelete,
+  onEdit,
+}) {
   const [editing, setEditing] = useState(false);
   const [editText, setEditText] = useState(title);
 
@@ -35,7 +42,10 @@ function Task({ title, completed, created, onToggle, onDelete, onEdit }) {
           <span className="description">{title}</span>
           <span className="created">
             {created && !isNaN(new Date(created).getTime())
-              ? formatDistanceToNow(new Date(created), { addSuffix: true })
+              ? formatDistanceToNow(new Date(created), {
+                  addSuffix: true,
+                  includeSeconds: true,
+                })
               : ""}
           </span>
         </label>

@@ -1,4 +1,4 @@
-function TasksFilter({ filter, onFilterChange }) {
+function TasksFilter({ filter = "all", onFilterChange }) {
   return (
     <ul className="filters">
       <li>

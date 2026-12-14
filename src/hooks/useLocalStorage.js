@@ -7,7 +7,7 @@ function useLocalStorage(key, initialValue) {
     return savedValue
       ? JSON.parse(savedValue).map((task) => ({
           ...task,
-          created: new Date(task.created),
+          created: task.created ? new Date(task.created) : new Date(),
         }))
       : initialValue;
   });

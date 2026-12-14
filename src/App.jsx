@@ -39,7 +39,7 @@ function App() {
         setTasks(
           data.map((task) => ({
             ...task,
-            created: null,
+            created: new Date(),
           })),
         );
       })

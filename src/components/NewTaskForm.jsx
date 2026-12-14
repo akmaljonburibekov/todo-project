@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-function NewTaskForm({ onAddTask }) {
+function NewTaskForm({ onAddTask = () => {} }) {
   const [title, setTitle] = useState("");
 
   const handleSubmit = (event) => {
